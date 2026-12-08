@@ -4,12 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DealVerse AI - Smart Amazon Shopping & Deals Hub</title>
-  <script src="https://cdn.tailwindcss.com"></script> function getProductUrl(item) {
-      if (item.custom_url && item.custom_url.trim() !== "") return item.custom_url.trim();
-      if (item.asin && item.asin.trim() !== "") return `https://www.amazon.in/dp/${item.asin.trim()}/?tag=${currentAffiliateTag}`;
-      return `https://www.amazon.in/s?k=${encodeURIComponent(item.search_query || item.name)}&tag=${currentAffiliateTag}`;
-    }
-
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -80,7 +75,7 @@
 
         <!-- Center: Classic Wide White Amazon Search Bar -->
         <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-3xl">
-          <div class="flex items-stretch rounded-md overflow-hidden bg-white focus-within:ring-3 focus-within:ring-[#f90]">
+          <div class="flex items-stretch rounded-md overflow-hidden bg-white focus-within:ring-2 focus-within:ring-[#f90]">
             <select id="categoryDropdown" onchange="setCategory(this.value, false)" class="bg-[#e6e6e6] hover:bg-[#dadada] text-[#555] text-xs font-medium px-2.5 border-r border-gray-300 focus:outline-none cursor-pointer">
               <option value="all">All Deals</option>
               <option value="loot">50%+ Loot</option>
@@ -173,7 +168,7 @@
             Verified price drops across Earbuds, Smartwatches, Kitchen & Daily Essentials • Ends in <span id="heroTimer" class="bg-[#131921] text-white font-mono px-2 py-0.5 rounded">08m 42s</span>
           </p>
           <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-            <a id="heroCtaLink" href="#dealsSection" onclick="setCategory('loot', true)" class="bg-[#131921] hover:bg-[#232f3e] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow transition">
+            <a href="#dealsSection" onclick="setCategory('loot', true)" class="bg-[#131921] hover:bg-[#232f3e] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow transition">
               Shop 50%+ Loot Deals →
             </a>
             <button onclick="spinWin()" class="bg-white/90 hover:bg-white text-[#0f1111] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow transition">
@@ -183,7 +178,7 @@
         </div>
       </div>
 
-      <!-- Left & Right Carousel Arrows (Just like Amazon Storefront) -->
+      <!-- Left & Right Carousel Arrows -->
       <button onclick="prevSlide()" class="absolute left-1 sm:left-3 top-1/3 -translate-y-1/2 w-9 h-14 sm:w-11 sm:h-20 bg-white/40 hover:bg-white/80 text-[#0f1111] rounded-md flex items-center justify-center text-lg sm:text-2xl transition" aria-label="Previous Banner">
         <i class="fa-solid fa-chevron-left"></i>
       </button>
@@ -198,35 +193,35 @@
     <!-- 4 Overlapping Amazon-Style Category Showcase Cards -->
     <section class="relative z-20 -mt-14 sm:-mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-6">
 
-      <!-- Showcase Card 1: Single Feature -->
+      <!-- Showcase Card 1 -->
       <div class="bg-white p-4 sm:p-5 rounded-sm shadow-sm flex flex-col justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-[#0f1111] mb-3">Biggest Price Drop Today</h2>
           <div class="bg-[#f7fafa] rounded p-3 h-44 flex items-center justify-center">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" onerror="handleImgError(this, '🎧')" alt="Headphones" class="max-h-36 object-contain" />
+            <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=300" onerror="handleImgError(this, '🎧')" alt="Headphones" class="max-h-36 object-contain" />
           </div>
           <p class="text-xs text-[#565959] mt-2.5">Sony WH-1000XM5 • Now <strong class="text-[#B12704]">₹22,990</strong> (Save 34%)</p>
         </div>
-        <a id="card1Link" href="https://www.amazon.in/dp/B09XS7JWHH/?tag=dealverseai-21" target="_blank" rel="nofollow sponsored" class="text-xs font-semibold text-[#007185] hover:text-[#c7511f] hover:underline mt-3 inline-block">
+        <a id="card1Link" href="https://www.amazon.in/s?k=Sony+WH-1000XM5+Wireless+Headphones&tag=dealverseai-21" target="_blank" rel="nofollow sponsored" class="text-xs font-semibold text-[#007185] hover:text-[#c7511f] hover:underline mt-3 inline-block">
           Grab this deal on Amazon →
         </a>
       </div>
 
-      <!-- Showcase Card 2: Single Feature -->
+      <!-- Showcase Card 2 -->
       <div class="bg-white p-4 sm:p-5 rounded-sm shadow-sm flex flex-col justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-[#0f1111] mb-3">Smartwatches up to 85% Off</h2>
           <div class="bg-[#f7fafa] rounded p-3 h-44 flex items-center justify-center">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300" onerror="handleImgError(this, '⌚')" alt="Smartwatch" class="max-h-36 object-contain" />
+            <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=300" onerror="handleImgError(this, '⌚')" alt="Smartwatch" class="max-h-36 object-contain" />
           </div>
-          <p class="text-xs text-[#565959] mt-2.5">Bluetooth Calling Watches starting at <strong class="text-[#B12704]">₹1,099</strong></p>
+          <p class="text-xs text-[#565959] mt-2.5">Bluetooth Calling Watches starting at <strong class="text-[#B12704]">₹1,199</strong></p>
         </div>
         <button onclick="setCategory('viral', true)" class="text-left text-xs font-semibold text-[#007185] hover:text-[#c7511f] hover:underline mt-3">
           See all viral smartwatch deals →
         </button>
       </div>
 
-      <!-- Showcase Card 3: 2x2 Quad Category Grid (Exact Amazon Storefront Style) -->
+      <!-- Showcase Card 3: 2x2 Quad Category Grid -->
       <div class="bg-white p-4 sm:p-5 rounded-sm shadow-sm flex flex-col justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-[#0f1111] mb-3">Explore Top Loot Categories</h2>
@@ -262,14 +257,14 @@
         </button>
       </div>
 
-      <!-- Showcase Card 4: Daily Steals Under ₹999 -->
+      <!-- Showcase Card 4 -->
       <div class="bg-white p-4 sm:p-5 rounded-sm shadow-sm flex flex-col justify-between">
         <div>
           <h2 class="text-base sm:text-lg font-extrabold text-[#0f1111] mb-3">Budget Steals Under ₹999</h2>
           <div class="bg-[#fdf8e8] rounded p-3 h-44 flex items-center justify-center">
             <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=300" onerror="handleImgError(this, '🫖')" alt="Kettle" class="max-h-36 object-contain" />
           </div>
-          <p class="text-xs text-[#565959] mt-2.5">Fast cables, smart bulbs, kettles & fitness gear starting <strong class="text-[#B12704]">₹149</strong></p>
+          <p class="text-xs text-[#565959] mt-2.5">Fast cables, smart bulbs, kettles & fitness gear starting <strong class="text-[#B12704]">₹179</strong></p>
         </div>
         <button onclick="setCategory('under999', true)" class="text-left text-xs font-semibold text-[#007185] hover:text-[#c7511f] hover:underline mt-3">
           Shop Under ₹999 Deals →
@@ -278,7 +273,7 @@
 
     </section>
 
-    <!-- Amazon Associates Style Value Strip -->
+    <!-- Value Strip -->
     <section class="bg-white border border-gray-200 rounded-sm p-3.5 sm:p-4 mb-6 shadow-sm">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-gray-200">
         <div class="flex items-center justify-center md:justify-start gap-3 pt-1 md:pt-0">
@@ -311,7 +306,7 @@
       </div>
     </section>
 
-    <!-- All Live Deals Section Header & Filter Tabs -->
+    <!-- All Live Deals Section -->
     <section id="dealsSection" class="bg-white p-4 sm:p-5 rounded-sm shadow-sm scroll-mt-28">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-3 mb-4">
         <div class="flex items-center gap-2.5">
@@ -342,7 +337,7 @@
         </div>
       </div>
 
-      <!-- Uniform 6-Column Product Cards Grid (All 18 Auto-Synced Cards) -->
+      <!-- Uniform 6-Column Product Cards Grid -->
       <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <!-- Cards rendered dynamically -->
       </div>
@@ -363,7 +358,7 @@
     ✅ Deal Link & Caption Copied for FB / WhatsApp!
   </div>
 
-  <!-- Amazon-Style Back to Top & Footer -->
+  <!-- Footer -->
   <footer class="mt-8">
     <a href="#" class="block bg-[#37475a] hover:bg-[#485769] text-white text-center text-xs font-semibold py-3 transition">
       Back to top
@@ -390,20 +385,17 @@
       {
         bg: "bg-gradient-to-r from-[#ffd814] via-[#7fd1ae] to-[#48b2e8]",
         badge: "⚡ GEMINI AI LIVE PRICE TRACKER",
-        title: "Today's Biggest Amazon Loot Deals — Up to 85% OFF",
-        sub: "Verified price drops across Earbuds, Smartwatches, Kitchen & Daily Essentials"
+        title: "Today's Biggest Amazon Loot Deals — Up to 85% OFF"
       },
       {
         bg: "bg-gradient-to-r from-[#ff9900] via-[#ffd814] to-[#ff6b6b]",
         badge: "🔥 FLASH LOOT ALERT • LIMITED STOCK",
-        title: "Budget Gadgets & Home Steals Starting at Just ₹149",
-        sub: "Handpicked high-rating Amazon bestsellers updated automatically every 6 hours"
+        title: "Budget Gadgets & Home Steals Starting at Just ₹179"
       },
       {
         bg: "bg-gradient-to-r from-[#38bdf8] via-[#818cf8] to-[#c084fc]",
         badge: "🤖 POWERED BY GEMINI AI + AMAZON INDIA",
-        title: "Smart Tech, Gaming & Creator Gear at Lowest Recorded Prices",
-        sub: "Click any product card to check live availability & Prime delivery on Amazon"
+        title: "Smart Tech, Gaming & Creator Gear at Lowest Recorded Prices"
       }
     ];
 
@@ -427,35 +419,39 @@
 
     setInterval(nextSlide, 6000);
 
-    // Clean fallback icon if an external photo ever fails to load
     function handleImgError(imgEl, emoji) {
       imgEl.onerror = null;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="#ffffff"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="68">${emoji || '🛒'}</text></svg>`;
       imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // 18 Default Products (Automatically replaced by deals.json from GitHub Actions)
+    function getProductUrl(item) {
+      if (item.custom_url && item.custom_url.trim() !== "") return item.custom_url.trim();
+      if (item.asin && item.asin.trim() !== "") return `https://www.amazon.in/dp/${item.asin.trim()}/?tag=${currentAffiliateTag}`;
+      return `https://www.amazon.in/s?k=${encodeURIComponent(item.search_query || item.name)}&tag=${currentAffiliateTag}`;
+    }
+
     let allProducts = [
-      { name: "Apple AirPods Pro (2nd Gen)", price: "₹18,900", mrp: "₹24,900", discount: "-24%", asin: "B0CHWRXH8B", category: "tech", emoji: "🎧", img: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=300", ai_verdict: "AI Prediction: Lowest price in 60 days!", rating: "4.8", reviews: "21K", btn_text: "Add to Cart on Amazon" },
-      { name: "Sony PlayStation 5 Slim Console", price: "₹44,990", mrp: "₹54,990", discount: "-18%", asin: "B0CY5HVDS2", category: "tech viral", emoji: "🎮", img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300", ai_verdict: "Lowest Price on Amazon Today", rating: "4.9", reviews: "22K", btn_text: "Claim Deal on Amazon" },
-      { name: "Anker 3-in-1 Magnetic Charger", price: "₹2,499", mrp: "₹4,999", discount: "-50%", asin: "B0B8Z7F7X6", category: "tech loot", emoji: "🔋", img: "https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=300", ai_verdict: "Save flat 50% OFF today", rating: "4.7", reviews: "18K", btn_text: "Buy Now on Amazon" },
-      { name: "Samsung 34\" Odyssey Curved Monitor", price: "₹28,999", mrp: "₹46,999", discount: "-38%", asin: "B086BLFMKZ", category: "tech", emoji: "🖥️", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300", ai_verdict: "Price Drop Alert: Save ₹18,000!", rating: "4.6", reviews: "15K", btn_text: "Buy Now on Amazon" },
-      { name: "Philips Digital Air Fryer XL", price: "₹6,499", mrp: "₹11,995", discount: "-46%", asin: "B08W56G1K9", category: "home loot", emoji: "🍳", img: "https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?w=300", ai_verdict: "#1 Amazon Best Seller in Kitchen", rating: "4.8", reviews: "23K", btn_text: "Grab Deal on Amazon" },
-      { name: "DJI Osmo Pocket 3 Creator Combo", price: "₹49,990", mrp: "₹64,990", discount: "-23%", asin: "B0CG19FGQ5", category: "viral tech", emoji: "📷", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300", ai_verdict: "Viral Creator Pick • Top Rated", rating: "4.8", reviews: "9.4K", btn_text: "Check Deal on Amazon" },
+      { name: "Sony WH-1000XM5 Wireless ANC Headphones", search_query: "Sony WH-1000XM5 Wireless Noise Cancelling Headphones", asin: "", custom_url: "", price: "₹22,990", mrp: "₹34,990", discount: "-34%", category: "tech", emoji: "🎧", img: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=300", ai_verdict: "Lowest price alert • 30Hr Battery + ANC", rating: "4.6", reviews: "18K", btn_text: "Buy on Amazon" },
+      { name: "Apple AirPods Pro (2nd Generation)", search_query: "Apple AirPods Pro 2nd Generation USB C", asin: "", custom_url: "", price: "₹18,900", mrp: "₹24,900", discount: "-24%", category: "tech", emoji: "🎧", img: "https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?w=300", ai_verdict: "Apple H2 Chip • Active Noise Cancellation", rating: "4.7", reviews: "21K", btn_text: "Grab Deal on Amazon" },
+      { name: "Sony PlayStation 5 Slim Console (Disc)", search_query: "Sony PlayStation 5 Slim Console", asin: "", custom_url: "", price: "₹49,990", mrp: "₹54,990", discount: "-9%", category: "tech viral", emoji: "🎮", img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300", ai_verdict: "1TB SSD • High-Speed Gaming Console", rating: "4.8", reviews: "12K", btn_text: "Check Deal on Amazon" },
+      { name: "boAt Airdopes 141 ANC TWS Earbuds", search_query: "boAt Airdopes 141 ANC TWS Earbuds", asin: "", custom_url: "", price: "₹1,299", mrp: "₹4,490", discount: "-71%", category: "tech loot viral", emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300", ai_verdict: "32dB ANC + 42H Playback • Loot Price", rating: "4.2", reviews: "64K", btn_text: "Claim Deal on Amazon" },
+      { name: "Philips HD9252/90 Digital Air Fryer 4.1L", search_query: "Philips HD9252 90 Digital Air Fryer 4.1L", asin: "", custom_url: "", price: "₹6,999", mrp: "₹11,995", discount: "-42%", category: "home loot", emoji: "🍳", img: "https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?w=300", ai_verdict: "Rapid Air Tech • 90% Less Fat Cooking", rating: "4.4", reviews: "23K", btn_text: "Buy on Amazon" },
+      { name: "Fire-Boltt Ninja Call Pro Plus Smartwatch", search_query: "Fire-Boltt Ninja Call Pro Plus Smartwatch", asin: "", custom_url: "", price: "₹1,199", mrp: "₹7,999", discount: "-85%", category: "viral loot tech", emoji: "⌚", img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=300", ai_verdict: "85% OFF • 1.83\" HD Display + BT Calling", rating: "4.2", reviews: "49K", btn_text: "Grab Deal on Amazon" },
 
-      { name: "boAt Airdopes 141 ANC Earbuds", price: "₹1,099", mrp: "₹4,490", discount: "-76%", asin: "B0C7QS9M38", category: "tech loot viral", emoji: "🎧", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300", ai_verdict: "Loot Alert: Massive 76% Price Drop!", rating: "4.4", reviews: "64K", btn_text: "Claim Deal on Amazon" },
-      { name: "Fire-Boltt Ninja Call Pro Watch", price: "₹1,199", mrp: "₹7,999", discount: "-85%", asin: "B0BF57RN3K", category: "viral loot tech", emoji: "⌚", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300", ai_verdict: "85% OFF Flash Deal • Selling Fast", rating: "4.3", reviews: "49K", btn_text: "Buy Now on Amazon" },
-      { name: "Portronics Konnect L Type-C Cable", price: "₹149", mrp: "₹499", discount: "-70%", asin: "B08CF3B7N1", category: "under999 loot", emoji: "🔌", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300", ai_verdict: "Under ₹199 Steal • 65W Fast Charge", rating: "4.5", reviews: "32K", btn_text: "Buy Now on Amazon" },
-      { name: "Logitech G502 Hero Gaming Mouse", price: "₹3,795", mrp: "₹5,495", discount: "-31%", asin: "B07GBZ4Q68", category: "tech", emoji: "🖱️", img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=300", ai_verdict: "Top Rated Gaming Mouse", rating: "4.7", reviews: "41K", btn_text: "Grab Deal on Amazon" },
-      { name: "Pigeon Healthifry Digital Air Fryer", price: "₹2,799", mrp: "₹5,995", discount: "-53%", asin: "B09166451N", category: "home loot", emoji: "🍟", img: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=300", ai_verdict: "53% OFF • Best Budget Air Fryer", rating: "4.4", reviews: "28K", btn_text: "Claim Deal on Amazon" },
-      { name: "JBL Go 3 Wireless Portable Speaker", price: "₹2,499", mrp: "₹3,999", discount: "-38%", asin: "B08FB2LNSZ", category: "viral tech", emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300", ai_verdict: "Waterproof Pocket Bass Monster", rating: "4.6", reviews: "37K", btn_text: "Buy Now on Amazon" },
+      { name: "Portronics Konnect 65W Type-C Fast Cable", search_query: "Portronics Konnect 65W Type C Fast Charging Cable", asin: "", custom_url: "", price: "₹179", mrp: "₹499", discount: "-64%", category: "under999 loot", emoji: "🔌", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300", ai_verdict: "Under ₹199 • Braided 65W PD Fast Charge", rating: "4.4", reviews: "32K", btn_text: "Buy on Amazon" },
+      { name: "Logitech G502 Hero RGB Gaming Mouse", search_query: "Logitech G502 Hero High Performance Gaming Mouse", asin: "", custom_url: "", price: "₹3,595", mrp: "₹5,495", discount: "-35%", category: "tech", emoji: "🖱️", img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=300", ai_verdict: "Hero 25K Sensor • 11 Programmable Buttons", rating: "4.6", reviews: "41K", btn_text: "Claim Deal on Amazon" },
+      { name: "JBL Go 3 Portable Waterproof Speaker", search_query: "JBL Go 3 Wireless Portable Bluetooth Speaker", asin: "", custom_url: "", price: "₹2,699", mrp: "₹3,999", discount: "-33%", category: "viral tech", emoji: "🔊", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300", ai_verdict: "IP67 Waterproof • Punchy JBL Pro Sound", rating: "4.5", reviews: "37K", btn_text: "Buy on Amazon" },
+      { name: "Wipro 9W Wi-Fi Smart LED Bulb (Alexa)", search_query: "Wipro 9W WiFi LED Smart Bulb", asin: "", custom_url: "", price: "₹589", mrp: "₹1,299", discount: "-55%", category: "under999 home loot", emoji: "💡", img: "https://images.unsplash.com/photo-1550985616-10810253b84d?w=300", ai_verdict: "16M Colors • Voice Control with Alexa", rating: "4.3", reviews: "51K", btn_text: "Grab Deal on Amazon" },
+      { name: "Prestige PKOSS 1.5L Electric Kettle", search_query: "Prestige PKOSS 1.5 Litre Electric Kettle", asin: "", custom_url: "", price: "₹699", mrp: "₹1,445", discount: "-52%", category: "under999 home loot", emoji: "🫖", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=300", ai_verdict: "1500W Stainless Steel • Auto Cut-Off", rating: "4.3", reviews: "74K", btn_text: "Claim Deal on Amazon" },
+      { name: "Ambrane 20000mAh 22.5W Fast Powerbank", search_query: "Ambrane 20000mAh 22.5W Fast Charging Powerbank", asin: "", custom_url: "", price: "₹1,499", mrp: "₹2,999", discount: "-50%", category: "tech loot", emoji: "🔋", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300", ai_verdict: "Flat 50% Off • Triple Output Quick Charge", rating: "4.2", reviews: "26K", btn_text: "Buy on Amazon" },
 
-      { name: "Wipro 9W Smart LED Wi-Fi Bulb", price: "₹499", mrp: "₹1,299", discount: "-62%", asin: "B07X25699M", category: "under999 home loot", emoji: "💡", img: "https://images.unsplash.com/photo-1550985616-10810253b84d?w=300", ai_verdict: "Under ₹500 • Works with Alexa", rating: "4.4", reviews: "51K", btn_text: "Claim Deal on Amazon" },
-      { name: "Boldfit Stainless Steel Shaker 700ml", price: "₹299", mrp: "₹799", discount: "-63%", asin: "B08L98L9V7", category: "under999 viral loot", emoji: "🥤", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=300", ai_verdict: "Viral Fitness Pick • 100% Leakproof", rating: "4.5", reviews: "19K", btn_text: "Buy Now on Amazon" },
-      { name: "Ambrane 20000mAh Fast Powerbank", price: "₹1,499", mrp: "₹2,999", discount: "-50%", asin: "B0993BB112", category: "tech loot", emoji: "⚡", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300", ai_verdict: "Flat 50% Off • 22.5W Quick Charge", rating: "4.3", reviews: "26K", btn_text: "Grab Deal on Amazon" },
-      { name: "Prestige Electric Kettle 1.5 Litre", price: "₹649", mrp: "₹1,245", discount: "-48%", asin: "B01MQZ7J8K", category: "under999 home", emoji: "🫖", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=300", ai_verdict: "Under ₹699 • #1 Hostel & Home Pick", rating: "4.4", reviews: "72K", btn_text: "Claim Deal on Amazon" },
-      { name: "Noise Pulse 2 Max Smart Watch", price: "₹1,099", mrp: "₹5,999", discount: "-82%", asin: "B0B6BLTGTT", category: "viral loot tech", emoji: "⌚", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300", ai_verdict: "82% Loot Discount • Bluetooth Calling", rating: "4.3", reviews: "44K", btn_text: "Buy Now on Amazon" },
-      { name: "Zebronics Laptop Cooling Pad RGB", price: "₹699", mrp: "₹1,499", discount: "-53%", asin: "B08B817946", category: "under999 tech loot", emoji: "💻", img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=300", ai_verdict: "Under ₹700 • Dual Silent Fans", rating: "4.3", reviews: "16K", btn_text: "Check Deal on Amazon" }
+      { name: "Anker MagGo 3-in-1 Wireless Charger", search_query: "Anker 3 in 1 Magnetic Wireless Charging Station", asin: "", custom_url: "", price: "₹2,999", mrp: "₹5,999", discount: "-50%", category: "tech loot", emoji: "⚡", img: "https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=300", ai_verdict: "Fast MagSafe Charging Stand • 50% Off", rating: "4.5", reviews: "11K", btn_text: "Grab Deal on Amazon" },
+      { name: "Samsung 34\" Odyssey G5 Curved Monitor", search_query: "Samsung 34 inch Odyssey G5 Curved Gaming Monitor", asin: "", custom_url: "", price: "₹28,999", mrp: "₹46,999", discount: "-38%", category: "tech", emoji: "🖥️", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300", ai_verdict: "165Hz WQHD Curved Display • Save ₹18,000", rating: "4.5", reviews: "9.2K", btn_text: "Check Deal on Amazon" },
+      { name: "DJI Osmo Pocket 3 Creator Combo", search_query: "DJI Osmo Pocket 3 Creator Combo", asin: "", custom_url: "", price: "₹49,990", mrp: "₹64,990", discount: "-23%", category: "viral tech", emoji: "📷", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300", ai_verdict: "4K 120fps Gimbal Camera • Viral Vlogging Pick", rating: "4.7", reviews: "6.5K", btn_text: "Buy on Amazon" },
+      { name: "Boldfit Stainless Steel Gym Shaker 700ml", search_query: "Boldfit Stainless Steel Shaker Bottle 700ml", asin: "", custom_url: "", price: "₹349", mrp: "₹799", discount: "-56%", category: "under999 viral loot", emoji: "🥤", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=300", ai_verdict: "100% Leakproof Steel Shaker • Under ₹399", rating: "4.4", reviews: "19K", btn_text: "Claim Deal on Amazon" },
+      { name: "Noise Pulse 2 Max 1.85\" Smart Watch", search_query: "Noise Pulse 2 Max 1.85 Display Smart Watch", asin: "", custom_url: "", price: "₹1,199", mrp: "₹5,999", discount: "-80%", category: "viral loot tech", emoji: "⌚", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300", ai_verdict: "80% Loot Discount • 10-Day Battery Life", rating: "4.2", reviews: "44K", btn_text: "Grab Deal on Amazon" },
+      { name: "Zebronics NC3300 Dual Fan Laptop Cooler", search_query: "Zebronics NC3300 Dual Fan Laptop Cooling Pad", asin: "", custom_url: "", price: "₹699", mrp: "₹1,499", discount: "-53%", category: "under999 tech loot", emoji: "💻", img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=300", ai_verdict: "Under ₹700 • Dual Silent Blue LED Fans", rating: "4.2", reviews: "16K", btn_text: "Buy on Amazon" }
     ];
 
     async function loadLiveDeals() {
@@ -479,7 +475,7 @@
 
     function updateTagDisplay() {
       document.getElementById('activeTagDisplay').textContent = currentAffiliateTag;
-      document.getElementById('card1Link').href = `https://www.amazon.in/dp/B09XS7JWHH/?tag=${currentAffiliateTag}`;
+      document.getElementById('card1Link').href = `https://www.amazon.in/s?k=Sony+WH-1000XM5+Wireless+Headphones&tag=${currentAffiliateTag}`;
     }
 
     function changeAffiliateTag() {
@@ -535,7 +531,7 @@
     function copyDealByIndex(idx) {
       const item = currentFilteredList[idx];
       if (!item) return;
-      const url = `https://www.amazon.in/dp/${item.asin}/?tag=${currentAffiliateTag}`;
+      const url = getProductUrl(item);
       const text = `🔥 AMAZON LOOT DEAL (${item.discount})!\n🛒 ${item.name}\n💰 Deal Price: ${item.price} (MRP: ${item.mrp})\n👇 Grab now before stock ends:\n${url}`;
       navigator.clipboard.writeText(text);
       const toast = document.getElementById('toast');
@@ -569,7 +565,7 @@
 
       emptyState.classList.add('hidden');
       grid.innerHTML = currentFilteredList.map((item, idx) => {
-        const finalUrl = `https://www.amazon.in/dp/${item.asin}/?tag=${currentAffiliateTag}`;
+        const finalUrl = getProductUrl(item);
         const isBuyNow = idx % 2 === 1;
         const btnClass = isBuyNow
           ? "bg-[#ffa41c] hover:bg-[#fa8900] border border-[#ff8f00] text-[#0f1111]"
