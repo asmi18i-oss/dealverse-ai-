@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealVerse AI - The Ultimate Amazon Smart Shopping Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b111e;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* 3D Continuous Rotating Logo */
+    .logo-stage {
+      perspective: 900px;
+    }
+    .logo-3d-spin {
+      transform-style: preserve-3d;
+      animation: spin3D 5.5s linear infinite;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.35);
+    }
+    @keyframes spin3D {
+      0%   { transform: rotateY(0deg) rotateX(8deg); }
+      50%  { transform: rotateY(180deg) rotateX(-8deg) scale(1.06); }
+      100% { transform: rotateY(360deg) rotateX(8deg); }
+    }
+
+    /* Uniform Card Hover & Glow */
+    .deal-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .deal-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.22);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800/90 sticky top-0 z-50">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 3D Rotating Brand Logo -->
+      <a href="#" class="flex items-center gap-3 logo-stage group">
+        <div class="logo-3d-spin w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-slate-950 text-xl font-black">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl font-black tracking-tight text-amber-400">DealVerse</span>
+            <span class="text-xl font-black tracking-tight text-white">AI</span>
+            <span class="text-amber-400 text-sm animate-pulse">⚡</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-none">The Ultimate Amazon Smart Shopping Hub</p>
+        </div>
+      </a>
+
+      <!-- Center AI Search Bar -->
+      <div class="flex-1 max-w-2xl min-w-[260px]">
+        <div class="relative flex items-center bg-[#162035] border border-amber-500/40 rounded-xl overflow-hidden focus-within:border-amber-400">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 pl-3.5 text-sm"></i>
+          <input
+            id="searchInput"
+            type="text"
+            onkeyup="renderProducts()"
+            placeholder='Ask DealVerse AI: "earbuds under ₹1500", "smartwatch", "air fryer"...'
+            class="w-full bg-transparent text-xs sm:text-sm text-white px-3 py-2.5 focus:outline-none placeholder-slate-400"
+          />
+          <button onclick="renderProducts()" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white text-xs font-bold px-4 py-2 m-1 rounded-lg transition shrink-0">
+            AI SEARCH
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Live Status & Affiliate Tag Control -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden xl:flex items-center gap-2 bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span>Live: 18,420 Price Drops Right Now</span>
+        </div>
+        <button onclick="changeAffiliateTag()" id="tagBadge" class="bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-lg transition" title="Click to test your Amazon Store ID">
+          <i class="fa-solid fa-tag mr-1"></i> Tag: <span id="activeTagDisplay">dealverse-21</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub Navigation Strip -->
+    <div class="bg-[#0b111e] border-t border-slate-800/70">
+      <div class="max-w-[1440px] mx-auto px-4 py-2 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar text-xs font-medium text-slate-300">
+        <div class="flex items-center gap-5 shrink-0">
+          <button onclick="setCategory('all', this)" class="nav-link text-amber-400 font-bold border-b-2 border-amber-400 pb-0.5">🔥 Live Loot Deals</button>
+          <button onclick="setCategory('tech', this)" class="nav-link hover:text-amber-400 transition">📱 Tech & Gadgets</button>
+          <button onclick="setCategory('viral', this)" class="nav-link hover:text-amber-400 transition">🤖 AI Smart Finder</button>
+          <button onclick="setCategory('home', this)" class="nav-link hover:text-amber-400 transition">🏠 Home & Kitchen</button>
+          <button onclick="setCategory('under999', this)" class="nav-link hover:text-amber-400 transition">🎯 Under ₹999 Steals</button>
+          <!-- Replace # with your WhatsApp Channel link -->
+          <a href="https://whatsapp.com/channel/" target="_blank" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Alerts (Join Free)
+          </a>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <button onclick="spinWin()" class="text-amber-300 hover:text-amber-200 flex items-center gap-1">
+            🎁 Win Daily Coupons
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1440px] mx-auto w-full px-4 py-6 flex-1">
+
+    <!-- Hero Headline -->
+    <div class="text-center mb-6">
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white uppercase">
+        AMAZON PRICE DROPS & LOOT DEALS — <span class="text-amber-400">POWERED BY AI</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+        Gemini AI scans top Amazon deals every 6 hours. Grab hidden discounts & lightning deals before stock runs out!
+      </p>
+    </div>
+
+    <!-- Hero Split Banner: Today's Biggest Price Drop + AI Deal Companion -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-5">
+      
+      <!-- Left 8 Cols: Biggest Price Drop -->
+      <div class="lg:col-span-8 bg-gradient-to-r from-[#1e1b18] via-[#171c2c] to-[#111827] border border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+        <div class="flex items-center gap-4">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-xl p-2 flex items-center justify-center shrink-0">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" alt="Sony WH-1000XM5" class="max-h-full object-contain" />
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-rose-400">
+              🚨 TODAY'S BIGGEST PRICE DROP
+            </span>
+            <h2 class="text-base sm:text-xl font-extrabold text-white mt-0.5">
+              Sony WH-1000XM5 Wireless Headphones — Now ₹22,990 <span class="text-slate-400 font-normal text-sm line-through">₹34,990</span> <span class="text-amber-400">- Save 34%</span>
+            </h2>
+            <p class="text-xs text-slate-300 mt-1">Lowest Price Recorded! 📉 Auto-detected by Gemini AI</p>
+            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs">
+              <span class="text-amber-400">★★★★★ <span class="text-slate-400">(42,000 reviews)</span></span>
+              <span class="bg-slate-800 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold">Amazon Choice</span>
+              <span class="bg-sky-950 text-sky-300 border border-sky-700/50 px-2 py-0.5 rounded text-[10px] font-bold">Prime Free Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center shrink-0 w-full sm:w-auto">
+          <a id="heroDealBtn" href="https://www.amazon.in/dp/B09XS7JWHH/?tag=dealverse-21" target="_blank" rel="nofollow sponsored" class="w-full sm:w-auto text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-xs sm:text-sm px-6 py-3 rounded-xl shadow-lg shadow-orange-500/20 transition">
+            🔥 GRAB DEAL ON AMAZON →
+          </a>
+          <span class="text-[11px] text-amber-300 font-semibold mt-1.5">
+            ⚡ 94% Claimed • Time Left: <span id="heroTimer" class="font-mono">08m 42s</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: AI Deal Companion -->
+      <div class="lg:col-span-4 bg-[#131c31] border border-sky-500/30 rounded-2xl p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-sky-300 flex items-center gap-1.5">
+              🤖 AI Deal Companion
+            </span>
+            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-semibold">● Auto-Sync ON</span>
+          </div>
+          <p id="aiCompanionText" class="text-xs text-slate-300 mt-2 leading-relaxed">
+            "Scanning live Amazon loot deals... Fire-Boltt Smartwatch & boAt ANC Earbuds just hit up to 85% OFF today!"
+          </p>
+        </div>
+        <button onclick="filterLootOnly()" class="mt-3 w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold py-2 rounded-lg transition">
+          View Instant Loot Matches
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Flash Alert Red Strip -->
+    <div id="flashStrip" class="bg-gradient-to-r from-rose-950 via-red-900/80 to-rose-950 border border-rose-500/40 rounded-xl px-4 py-2.5 mb-6 flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <span class="text-amber-400 font-extrabold">⚡ Live Flash Alert:</span>
+        <span class="text-slate-100">🎧 boAt Airdopes 141 ANC dropped -76% (₹1,099)</span>
+        <span class="text-rose-400">•</span>
+        <span class="text-slate-100">⌚ Fire-Boltt Smartwatch 85% Off (₹1,199)</span>
+        <span class="text-rose-400">•</span>
+        <span class="text-slate-100">🍳 Philips Air Fryer 46% Off</span>
+        <span class="text-rose-400">•</span>
+        <span class="text-slate-100">🔌 Type-C Fast Cable ₹149</span>
+      </div>
+      <button onclick="document.getElementById('flashStrip').style.display='none'" class="text-slate-400 hover:text-white shrink-0">✕</button>
+    </div>
+
+    <!-- Category Filter Tabs Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-800 pb-3">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="setCategory('all', this)" class="tab-btn active bg-slate-800 text-amber-400 border border-amber-500/50 text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">
+          ⚡ Flash Loot (All Deals)
+        </button>
+        <button onclick="setCategory('tech', this)" class="tab-btn bg-[#131b2e] hover:bg-slate-800 text-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg shrink-0">
+          🤖 AI Best Value Picks
+        </button>
+        <button onclick="setCategory('viral', this)" class="tab-btn bg-[#131b2e] hover:bg-slate-800 text-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg shrink-0">
+          🔥 Viral Amazon Finds
+        </button>
+        <button onclick="setCategory('under999', this)" class="tab-btn bg-[#131b2e] hover:bg-slate-800 text-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg shrink-0">
+          💵 Under ₹999 Steals
+        </button>
+        <button onclick="setCategory('home', this)" class="tab-btn bg-[#131b2e] hover:bg-slate-800 text-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg shrink-0">
+          📦 Home & Kitchen Deals
+        </button>
+      </div>
+      <div class="text-[11px] text-slate-400">
+        Amazon Associate Partner • <span id="syncStatus" class="text-emerald-400">Prices updated live</span>
+      </div>
+    </div>
+
+    <!-- Uniform 6-Column Product Cards Grid (18 Cards) -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <!-- Cards injected automatically from deals.json or built-in fallback -->
+    </div>
+
+  </main>
+
+  <!-- Footer with Mandatory Amazon Associates Disclosure -->
+  <footer class="bg-[#080d17] border-t border-slate-800/80 py-5 px-4 mt-10 text-center text-xs text-slate-400">
+    <p class="font-semibold text-slate-300">DealVerse AI • Automated Smart Deals Portal</p>
+    <p class="mt-1 text-[11px] text-slate-500 max-w-3xl mx-auto">
+      Disclosure: As an Amazon Associate, we earn from qualifying purchases. Product prices and availability are accurate as of the last AI scan and are subject to change on Amazon.
+    </p>
+  </footer>
+
+  <script>
+    // Default Affiliate Tag (Automatically overridden by deals.json when GitHub Actions runs)
+    let currentAffiliateTag = localStorage.getItem('dealverse_tag') || 'dealverse-21';
+    let selectedCategory = 'all';
+
+    // Built-in 18 Uniform Products (Fallback if deals.json hasn't run yet)
+    let allProducts = [
+      { name: "Apple AirPods Pro (2nd Gen)", price: "₹18,900", mrp: "₹24,900", discount: "-24%", asin: "B0CHWRXH8B", category: "tech loot", img: "https://images.unsplash.com/photo-1588449668338-d13417f16c4e?w=300", ai_verdict: "AI Prediction: Lowest price in 60 days!", rating: "4.8", reviews: "21K", btn_text: "⚡ GET DEAL ON AMAZON" },
+      { name: "Sony PlayStation 5 Slim Console", price: "₹44,990", mrp: "₹54,990", discount: "-18%", asin: "B0CY5HVDS2", category: "tech viral", img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300", ai_verdict: "🔥 Lowest Price on Amazon Today", rating: "4.9", reviews: "22K", btn_text: "🔥 CLAIM ON AMAZON" },
+      { name: "Anker 3-in-1 Magnetic Charger", price: "₹2,499", mrp: "₹4,999", discount: "-50%", asin: "B0B8Z7F7X6", category: "tech loot", img: "https://images.unsplash.com/photo-1622445262465-2481c4574875?w=300", ai_verdict: "Live Coupon: Save extra 50% OFF", rating: "4.7", reviews: "18K", btn_text: "⚡ VIEW ON AMAZON" },
+      { name: "Samsung 34\" Odyssey Curved Monitor", price: "₹28,999", mrp: "₹46,999", discount: "-38%", asin: "B086BLFMKZ", category: "tech", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=300", ai_verdict: "Price Drop Alert: Save ₹18,000!", rating: "4.6", reviews: "15K", btn_text: "⚡ BUY ON AMAZON" },
+      { name: "Philips Digital Air Fryer XL", price: "₹6,499", mrp: "₹11,995", discount: "-46%", asin: "B08W56G1K9", category: "home loot", img: "https://images.unsplash.com/photo-1621972750749-0fbb1abb7736?w=300", ai_verdict: "#1 Amazon Best Seller in Kitchen", rating: "4.8", reviews: "23K", btn_text: "⚡ GRAB DEAL ON AMAZON" },
+      { name: "DJI Osmo Pocket 3 Creator Combo", price: "₹49,990", mrp: "₹64,990", discount: "-23%", asin: "B0CG19FGQ5", category: "viral tech", img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300", ai_verdict: "AI Score: 9.9/10 • Viral Creator Pick", rating: "4.8", reviews: "9.4K", btn_text: "🔥 CHECK DEAL ON AMAZON" },
+
+      { name: "boAt Airdopes 141 ANC Earbuds", price: "₹1,099", mrp: "₹4,490", discount: "-76%", asin: "B0C7QS9M38", category: "tech loot", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300", ai_verdict: "Loot Alert: Massive 76% Price Drop!", rating: "4.4", reviews: "64K", btn_text: "🔥 CLAIM ON AMAZON" },
+      { name: "Fire-Boltt Ninja Call Pro Watch", price: "₹1,199", mrp: "₹7,999", discount: "-85%", asin: "B0BF57RN3K", category: "viral loot", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300", ai_verdict: "85% OFF Flash Deal • Selling Fast", rating: "4.3", reviews: "49K", btn_text: "⚡ GET DEAL ON AMAZON" },
+      { name: "Portronics Konnect L Type-C Cable", price: "₹149", mrp: "₹499", discount: "-70%", asin: "B08CF3B7N1", category: "under999 loot", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=300", ai_verdict: "Under ₹199 Steal • 65W Fast Charge", rating: "4.5", reviews: "32K", btn_text: "⚡ BUY ON AMAZON" },
+      { name: "Logitech G502 Hero Gaming Mouse", price: "₹3,795", mrp: "₹5,495", discount: "-31%", asin: "B07GBZ4Q68", category: "tech", img: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=300", ai_verdict: "AI Verdict: Top Rated Gaming Mouse", rating: "4.7", reviews: "41K", btn_text: "⚡ VIEW ON AMAZON" },
+      { name: "Pigeon Healthifry Digital Air Fryer", price: "₹2,799", mrp: "₹5,995", discount: "-53%", asin: "B09166451N", category: "home loot", img: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=300", ai_verdict: "53% OFF • Best Budget Air Fryer", rating: "4.4", reviews: "28K", btn_text: "🔥 GRAB DEAL ON AMAZON" },
+      { name: "JBL Go 3 Wireless Portable Speaker", price: "₹2,499", mrp: "₹3,999", discount: "-38%", asin: "B08FB2LNSZ", category: "viral tech", img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300", ai_verdict: "Waterproof Pocket Bass Monster", rating: "4.6", reviews: "37K", btn_text: "⚡ GET DEAL ON AMAZON" },
+
+      { name: "Wipro 9W Smart LED Wi-Fi Bulb", price: "₹499", mrp: "₹1,299", discount: "-62%", asin: "B07X25699M", category: "under999 home", img: "https://images.unsplash.com/photo-1550985616-10810253b84d?w=300", ai_verdict: "Under ₹500 • Works with Alexa", rating: "4.4", reviews: "51K", btn_text: "🔥 CLAIM ON AMAZON" },
+      { name: "Boldfit Stainless Steel Shaker 700ml", price: "₹299", mrp: "₹799", discount: "-63%", asin: "B08L98L9V7", category: "under999 viral", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=300", ai_verdict: "Viral Fitness Pick • 100% Leakproof", rating: "4.5", reviews: "19K", btn_text: "⚡ BUY ON AMAZON" },
+      { name: "Ambrane 20000mAh Fast Powerbank", price: "₹1,499", mrp: "₹2,999", discount: "-50%", asin: "B0993BB112", category: "tech loot", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=300", ai_verdict: "Flat 50% Off • 22.5W Quick Charge", rating: "4.3", reviews: "26K", btn_text: "⚡ VIEW ON AMAZON" },
+      { name: "Prestige Electric Kettle 1.5 Litre", price: "₹649", mrp: "₹1,245", discount: "-48%", asin: "B01MQZ7J8K", category: "under999 home", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=300", ai_verdict: "Under ₹699 • #1 Hostel & Home Pick", rating: "4.4", reviews: "72K", btn_text: "🔥 GRAB DEAL ON AMAZON" },
+      { name: "Noise Pulse 2 Max Smart Watch", price: "₹1,099", mrp: "₹5,999", discount: "-82%", asin: "B0B6BLTGTT", category: "viral loot", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300", ai_verdict: "82% Loot Discount • Bluetooth Calling", rating: "4.3", reviews: "44K", btn_text: "⚡ GET DEAL ON AMAZON" },
+      { name: "Zebronics Laptop Cooling Pad RGB", price: "₹699", mrp: "₹1,499", discount: "-53%", asin: "B08B817946", category: "under999 tech", img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=300", ai_verdict: "Under ₹700 • Dual Silent Fans", rating: "4.3", reviews: "16K", btn_text: "🔥 CHECK DEAL ON AMAZON" }
+    ];
+
+    // Load live deals.json generated by GitHub Actions + Gemini AI
+    async function loadLiveDeals() {
+      try {
+        const res = await fetch('deals.json?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            allProducts = data;
+            // Extract tag automatically from first deal's affiliate_url if present
+            const match = data[0].affiliate_url && data[0].affiliate_url.match(/tag=([^&]+)/);
+            if (match && match[1]) {
+              currentAffiliateTag = match[1];
+            }
+            document.getElementById('syncStatus').textContent = 'Synced via Gemini AI';
+          }
+        }
+      } catch (e) {
+        // Fallback products load automatically
+      }
+      updateTagDisplay();
+      renderProducts();
+    }
+
+    function updateTagDisplay() {
+      document.getElementById('activeTagDisplay').textContent = currentAffiliateTag;
+      document.getElementById('heroDealBtn').href = `https://www.amazon.in/dp/B09XS7JWHH/?tag=${currentAffiliateTag}`;
+    }
+
+    function changeAffiliateTag() {
+      const newTag = prompt("Apna Amazon Associate Store ID daalein (e.g., apnanaam-21):", currentAffiliateTag);
+      if (newTag && newTag.trim() !== "") {
+        currentAffiliateTag = newTag.trim();
+        localStorage.setItem('dealverse_tag', currentAffiliateTag);
+        updateTagDisplay();
+        renderProducts();
+      }
+    }
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-slate-800', 'text-amber-400', 'border', 'border-amber-500/50');
+        b.classList.add('bg-[#131b2e]', 'text-slate-300');
+      });
+      if (btn && btn.classList.contains('tab-btn')) {
+        btn.classList.remove('bg-[#131b2e]', 'text-slate-300');
+        btn.classList.add('bg-slate-800', 'text-amber-400', 'border', 'border-amber-500/50');
+      }
+      renderProducts();
+    }
+
+    function filterLootOnly() {
+      selectedCategory = 'loot';
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const filtered = allProducts.filter(p => {
+        const matchesCat = selectedCategory === 'all' || (p.category && p.category.includes(selectedCategory));
+        const matchesSearch = !query || p.name.toLowerCase().includes(query) || (p.ai_verdict && p.ai_verdict.toLowerCase().includes(query));
+        return matchesCat && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const finalUrl = `https://www.amazon.in/dp/${item.asin}/?tag=${currentAffiliateTag}`;
+        const isHot = idx % 2 === 1;
+        const btnClass = isHot
+          ? "bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white"
+          : "bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950";
+
+        return `
+          <div class="deal-card bg-[#11192c] border border-slate-800 rounded-2xl p-3 flex flex-col justify-between">
+            <div>
+              <!-- White Product Image Frame with Discount & Prime -->
+              <div class="relative bg-white rounded-xl h-36 p-2.5 flex items-center justify-center mb-3">
+                <span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">
+                  ${item.discount}
+                </span>
+                <img src="${item.img}" alt="${item.name}" loading="lazy" class="max-h-28 object-contain" />
+                <span class="absolute bottom-1.5 right-2 text-[10px] font-black text-sky-600 tracking-tight">
+                  ✓prime
+                </span>
+              </div>
+
+              <!-- Title & Price -->
+              <h3 class="text-xs font-bold text-white line-clamp-1" title="${item.name}">${item.name}</h3>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="text-sm font-black text-amber-400">${item.price}</span>
+                <span class="text-[11px] text-slate-500 line-through">${item.mrp}</span>
+              </div>
+
+              <!-- Gemini AI Verdict -->
+              <p class="text-[10px] text-emerald-400 font-medium mt-1 line-clamp-1">
+                ${item.ai_verdict}
+              </p>
+
+              <!-- Rating Row -->
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/80 text-[10px]">
+                <span class="text-amber-400 font-bold">★ ${item.rating} <span class="text-slate-400 font-normal">(${item.reviews})</span></span>
+                <span class="text-emerald-400 font-mono">📉 Low</span>
+              </div>
+            </div>
+
+            <!-- Action CTA Button -->
+            <a href="${finalUrl}" target="_blank" rel="nofollow sponsored" class="${btnClass} mt-3 w-full text-center font-extrabold text-[11px] py-2 rounded-lg transition block shadow">
+              ${item.btn_text || '⚡ GET DEAL ON AMAZON'}
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Hero Countdown Timer
+    let secondsLeft = 8 * 60 + 42;
+    setInterval(() => {
+      if (secondsLeft > 0) secondsLeft--;
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('heroTimer').textContent = `${m}m ${s}s`;
+    }, 1000);
+
+    function spinWin() {
+      alert("🎉 DealVerse Bonus Unlocked!\nToday's Best Loot Category: Up to 85% OFF on Smartwatches & Earbuds. Click any card to claim on Amazon!");
+    }
+
+    // Initialize
+    loadLiveDeals();
+  </script>
+</body>
+</html>
